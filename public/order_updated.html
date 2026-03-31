@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order - IDEAL EDUPRINT HUB</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+background:linear-gradient(135deg,#0c0c1e,#1a1a3e,#0d2b4a);
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+}
+
+.logo-icon{
+font-size:26px;
+}
+
+.logo-text{
+font-size:20px;
+font-weight:700;
+color:#00d4ff;
+}
+
+.user-info{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.user-badge{
+padding:8px 16px;
+border-radius:20px;
+background:#00d4ff20;
+color:#00d4ff;
+font-size:14px;
+}
+
+.logout-btn{
+padding:10px 18px;
+border-radius:20px;
+text-decoration:none;
+border:1px solid #ff6b6b;
+color:#ff6b6b;
+}
+
+.logout-btn:hover{
+background:#ff6b6b20;
+}
+
+/* MAIN */
+
+.container{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.page-title h1{
+font-size:40px;
+color:white;
+margin-bottom:10px;
+}
+
+.page-title p{
+color:#aaa;
+margin-bottom:40px;
+}
+
+/* OPTIONS */
+
+.options-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+width:100%;
+max-width:700px;
+}
+
+.option-card{
+background:#ffffff10;
+border:1px solid #ffffff20;
+border-radius:20px;
+padding:40px;
+cursor:pointer;
+transition:.3s;
+}
+
+.option-card:hover{
+transform:translateY(-6px);
+border-color:#00d4ff;
+}
+
+.option-icon{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.option-title{
+font-size:22px;
+color:white;
+margin-bottom:10px;
+}
+
+.option-desc{
+color:#bbb;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+<a href="index.html" class="logo">
+<div class="logo-icon">📚</div>
+<span class="logo-text">IDEAL EDUPRINT HUB</span>
+</a>
+
+<div class="user-info">
+<div class="user-badge" id="user-badge"></div>
+<a href="#" onclick="logout()" class="logout-btn">Logout</a>
+</div>
+
+</header>
+
+
+<div class="container">
+
+<div class="page-title">
+<h1>What would you like to order?</h1>
+<p>Select an option below</p>
+</div>
+
+<div class="options-grid">
+
+<div class="option-card" onclick="goMaterials()">
+<div class="option-icon">📄</div>
+<div class="option-title">Materials</div>
+<div class="option-desc">Print notes, assignments and documents</div>
+</div>
+
+<div class="option-card" onclick="goStationery()">
+<div class="option-icon">✏️</div>
+<div class="option-title">Stationery</div>
+<div class="option-desc">Buy pens, notebooks and supplies</div>
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ---------------- CHECK LOGIN ---------------- */
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const token=localStorage.getItem("token");
+const user=JSON.parse(localStorage.getItem("user"));
+
+if(!token || !user){
+
+alert("Please login first");
+
+window.location.href="login.html";
+
+return;
+
+}
+
+document.getElementById("user-badge").innerText="Welcome, "+user.username;
+
+});
+
+/* ---------------- NAVIGATION ---------------- */
+
+function goMaterials(){
+window.location.href="student_materials.html";
+}
+
+function goStationery(){
+
+window.location.href="stationery_new.html";
+
+}
+
+/* ---------------- LOGOUT ---------------- */
+
+function logout(){
+
+localStorage.removeItem("token");
+localStorage.removeItem("user");
+
+window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

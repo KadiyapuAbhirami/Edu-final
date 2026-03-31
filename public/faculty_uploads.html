@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Materials - IDEAL EDUPRINT-HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        /* Full beautiful styles from faculty_materials */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #0c0c1e 0%, #1a1a3e 50%, #0d2b4a 100%); }
+        .background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        /* ... all gradients, shapes, animations, header, card styles ... */
+        .upload-card { position: relative; padding: 4px; background: linear-gradient(135deg, #00d4ff, #00ffc8, #00d4ff); background-size: 300% 300%; animation: borderGradient 4s ease infinite; border-radius: 30px; max-width: 600px; width: 100%; margin: 0 auto; }
+        .upload-card-inner { padding: 40px; background: rgba(0, 0, 0, 0.3); border-radius: 24px; text-align: center; }
+        .upload-area { border: 2px dashed rgba(0, 212, 255, 0.5); border-radius: 20px; padding: 50px 30px; cursor: pointer; transition: all 0.3s; margin-bottom: 25px; }
+        /* full responsive */
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <header>
+        <a href="faculty_materials.html" class="back-btn">← Back to Materials</a>
+    </header>
+    <div class="container">
+        <h1 style="color: white; text-align: center;">Upload Your Material Here</h1>
+        <div class="upload-card">
+            <div class="upload-card-inner">
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <span style="font-size: 60px; display: block;">📁</span>
+                    <p>Click to upload</p>
+                    <p style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">Max 200MB PDF/DOC</p>
+                    <input type="file" id="fileInput" style="display: none;" accept=".pdf,.doc,.docx" onchange="onFileSelect(event)">
+                </div>
+                <div id="filePreview" style="display: none; text-align: center; margin-bottom: 20px; padding: 10px; background: rgba(0,212,255,0.1); border-radius: 10px;"></div>
+                <input id="subjectInput" placeholder="Subject" style="width: 100%; padding: 14px; margin-bottom: 20px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white; font-size: 14px;">
+                <div style="display: flex; gap: 15px;">
+                    <button onclick="window.location.href='faculty_materials.html'" style="flex: 1; padding: 14px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;">Cancel</button>
+                    <button onclick="uploadFile()" style="flex: 1; padding: 14px; background: linear-gradient(135deg, #00d4ff 0%, #00ffc8 100%); color: #0c0c1e; border: none; border-radius: 12px; font-weight: 600;">Upload Material</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+    <script>
+        initAuth();
+        let selectedFileData = null;
+        function onFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 200 * 1024 * 1024) return alert('Max 200MB');
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                selectedFileData = ev.target.result;
+                document.getElementById('filePreview').innerHTML = `📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(1)}MB)`;
+                document.getElementById('filePreview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+        async function uploadFile() {
+            if (!selectedFileData) return alert('Select file first');
+            const subject = document.getElementById('subjectInput').value.trim();
+            if (!subject) return alert('Enter subject');
+            const data = {
+                fileName: 'material.pdf',
+                fileType: 'application/pdf',
+                fileSize: 0,
+                fileData: selectedFileData,
+                materialType: 'notes',
+                subject,
+                description: '',
+                year: sessionStorage.getItem('facultyYear') || '1',
+                branch: sessionStorage.getItem('facultyBranch') || 'CSE',
+                regulation: sessionStorage.getItem('facultyRegulation') || 'R22',
+                status: 'Pending'
+            };
+            try {
+                const res = await apiCall('/api/faculty/upload', { method: 'POST', body: JSON.stringify(data) });
+                if (res.success) {
+alert('Uploaded successfully! Now available in Xerox dashboard.');
+                    document.getElementById('fileInput').value = '';
+                    document.getElementById('filePreview').style.display = 'none';
+                    document.getElementById('subjectInput').value = '';
+                } else alert('Error: ' + res.message);
+            } catch (err) {
+                alert('Upload failed: ' + err.message);
+            }
+        }
+    </script>
+</body>
+</html>

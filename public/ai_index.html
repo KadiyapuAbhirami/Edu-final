@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Material Generator</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ✅ ADD THIS (IMPORTANT FOR PDF COLORS) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    body { background: #f3f4f6; }
+
+    #output {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      line-height: 1.8;
+      font-family: "Segoe UI", Arial, sans-serif;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-top: 20px;
+      font-size: 15px;
+    }
+
+    .button-group button { margin: 5px; }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      font-size: 14px;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1><i class="fas fa-robot"></i> AI Study Material Generator</h1>
+      <p>Dynamic syllabus → detailed study notes!</p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- SUBJECT -->
+    <div class="input-card">
+      <label><i class="fas fa-book"></i> Subject</label>
+      <input 
+  type="text" 
+  id="subject" 
+  placeholder="Enter your subject" />
+    </div>
+
+    <!-- SYLLABUS TEXT -->
+    <div class="input-card">
+      <label><i class="fas fa-file-alt"></i> Syllabus Text</label>
+      <textarea id="syllabus" placeholder="Paste your syllabus here..."></textarea>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="button-group">
+      <button onclick="generateMaterial()">
+        <i class="fas fa-magic"></i> Generate Unit
+      </button>
+
+      <button onclick="generateNextUnit()">
+        <i class="fas fa-arrow-right"></i> Next Unit
+      </button>
+
+      <button onclick="resetSession()" style="background: #6b7280;">
+        <i class="fas fa-redo"></i> Reset
+      </button>
+
+      <!-- ✅ UPDATED PDF BUTTON -->
+      <button onclick="downloadPDF()" style="background: #16a34a;">
+        <i class="fas fa-download"></i> Download PDF
+      </button>
+      
+      <button onclick="approveMaterial()" style="background: #10b981;">
+        <i class="fas fa-check-circle"></i> Approve Material
+      </button>
+    </div>
+
+    <!-- STATUS -->
+    <div id="currentTopic" class="topic-display"></div>
+
+    <!-- LOADING -->
+    <div id="loading" class="loading hidden">
+      <i class="fas fa-spinner fa-spin"></i> Generating...
+    </div>
+
+    <!-- OUTPUT -->
+    <div id="output"></div>
+
+  </div>
+
+<script src="script_fixed.js"></script>
+
+
+
+</body>
+</html>

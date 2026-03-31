@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Materials - IDEAL EDUPRINT-HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0c0c1e 0%, #1a1a3e 50%, #0d2b4a 100%);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ffc8 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #00d4ff20;
+            color: #00d4ff;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            padding: 10px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .container {
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .orders-grid {
+            display: grid;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-id {
+            color: #00d4ff;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .order-date {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .order-user span {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .order-user strong {
+            color: #fff;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn.order {
+            background: linear-gradient(135deg, #00d4ff 0%, #00ffc8 100%);
+            color: #0c0c1e;
+        }
+
+        .action-btn.view {
+            background: rgba(0, 255, 200, 0.2);
+            color: #00ffc8;
+            border: 1px solid rgba(0, 255, 200, 0.3);
+        }
+
+        .no-materials {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 60px 20px;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            .order-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">📚</div>
+            <span class="logo-text">IDEAL EDUPRINT-HUB</span>
+        </a>
+        <div class="user-info">
+            <div class="user-badge" id="user-badge">Student</div>
+            <a href="#" onclick="logout()" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>Study Materials</h1>
+            <p>Browse approved study materials and place print orders</p>
+        </div>
+        
+        <div class="orders-grid" id="materials-grid">
+            <div class="no-materials">Loading materials...</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!token || !user) {
+                alert('Please login first');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('user-badge').textContent = `Welcome, ${user.username}`;
+            
+            loadMaterials();
+        });
+
+        function loadMaterials() {
+            fetch('/api/materials')
+                .then(response => response.json())
+                .then(data => {
+                    const grid = document.getElementById('materials-grid');
+                    if (!data.success || data.materials.length === 0) {
+                        grid.innerHTML = '<div class="no-materials">No approved materials available.</div>';
+                        return;
+                    }
+                    
+                    grid.innerHTML = data.materials.map(material => 
+                        `<div class="order-card">
+                            <div class="order-header">
+                                <div>
+                                    <p class="order-id">#${material._id.slice(-6)}</p>
+                                    <p class="order-date">${new Date(material.date).toLocaleDateString()}</p>
+                                </div>
+                            </div>
+                            <div class="order-user">
+                                <span>📚 Subject: <strong>${material.subject}</strong></span>
+                                <span>📄 Type: <strong>${material.materialType}</strong></span>
+                                <span>✅ Status: <strong>${material.status}</strong></span>
+                            </div>
+                            <div class="order-actions">
+
+                                <button class="action-btn order" onclick="orderMaterial('${material._id}', '${material.subject}', '${material.fileName}')">
+                                    🖨️ Order Print
+                                </button>
+                            </div>
+                        </div>`
+                    ).join('');
+                })
+                .catch(() => {
+                    document.getElementById('materials-grid').innerHTML = 
+                        '<div class="no-materials">Error loading materials. Please try again.</div>';
+                });
+        }
+
+        function orderMaterial(id, subject, filename) {
+            const pages = prompt('Enter number of pages to print:', '50');
+            const copies = prompt('Enter number of copies:', '1');
+            
+            if (pages && copies && !isNaN(pages) && !isNaN(copies)) {
+                // Save order to localStorage (same as stationery orders)
+                const orders = JSON.parse(localStorage.getItem('allOrders') || '[]');
+                const newOrder = {
+                    id: Date.now().toString(),
+                    type: 'printing',
+                    details: {
+                        materialId: id,
+                        subject: subject,
+                        fileName: filename,
+                        numPages: parseInt(pages),
+                        numCopies: parseInt(copies),
+                        instructions: 'Print approved study material'
+                    },
+                    total: (parseInt(pages) * parseInt(copies) * 2).toFixed(2), // ₹2/page
+                    status: 'Pending',
+                    userType: 'student',
+                    userId: JSON.parse(localStorage.getItem('user') || '{}').username,
+                    date: new Date().toISOString()
+                };
+                
+                orders.unshift(newOrder);
+                localStorage.setItem('allOrders', JSON.stringify(orders));
+                
+                alert(`Order placed! ${pages} pages x ${copies} copies = ₹${newOrder.total}`);
+                window.location.href = 'order_updated.html';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
